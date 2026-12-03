@@ -1,17 +1,20 @@
 // News-image entry (Node 22, standard library only).
 // The image is the entry.png beside this file: a 1024x1024 newspaper front page
-// summing up Thursday 3 December 2026 in 43 stories, drawn with PIL and saved as a PNG.
+// summing up Thursday 3 December 2026 in 44 stories, drawn with PIL and saved as a PNG.
 // This program copies it to /output/entry.png, byte for byte, every run.
-// The page carries 13 lead stories with drawn scenes: Kyiv hit again, 24 killed
-// across Ukraine; Kim ends his Beijing visit and heads home; the Fed pumps $101B
-// in 4 days; Tesla's annual meeting as SpaceX merger talks advance; the UN finds
-// Israel committed war crimes in Lebanon; Google launches Gemini 4 Live; the
-// Mauritania boat toll put at 224 feared dead; the Epstein files bill goes to
+// The page carries 14 lead stories with drawn scenes: the U.S. orders a rush to
+// quantum-proof encryption after AI labs found flaws in some encryption (Bitcoin
+// fell 13% to $50,950, $2.19B liquidated in 24h); daylight strikes hit Kyiv, 24
+// killed; November is the first month above 2C (2.05C, Copernicus); the Fed pumps
+// $101B in 4 days; Tesla's annual meeting as SpaceX merger talks advance; the UN
+// finds Israel committed war crimes in Lebanon; Google launches Gemini 4 Live;
+// the Mauritania boat toll put at 224 feared dead; the Epstein files bill goes to
 // Trump's desk; India passes delimitation bills 363-166; Estonia shuts its Russia
 // border indefinitely; the Europa Clipper slingshots past Earth at 20:14 UTC;
-// Gukesh faces must-win Game 8; and a storm floods 20,000 Gaza tents. A world map
-// with numbered pins, an ALSO list (stories 14-43), and a DATE CHECK strip for
-// stories that are not 3 December complete the page.
+// Gukesh faces must-win Game 8; and a storm floods 20,000 Gaza tents. A day
+// timeline, a world map with numbered pins, an ALSO list (stories 15-44), a
+// TONIGHT STILL TO COME box, and a DATE CHECK box for stories that are not
+// 3 December complete the page.
 // It exits non-zero if the copy is corrupt or the picture breaks the gate's
 // limits, so a failed run can never be mistaken for a good one.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
