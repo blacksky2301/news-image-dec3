@@ -2,6 +2,8 @@
 // The image is the entry.png beside this file: a 1024x1024 infographic summing up
 // Thursday 3 December 2026 in six stories, drawn with PIL and saved as a PNG.
 // This program copies it to /output/entry.png, byte for byte, every run.
+// It exits non-zero if the copy is corrupt or the picture breaks the gate's
+// limits, so a failed run can never be mistaken for a good one.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -22,10 +24,15 @@ if (!readFileSync(DEST).equals(readFileSync(SRC))) {
   process.exit(1);
 }
 
-// Warn on stderr when the picture breaks the gate's limits, so a local run
-// shows it before submitting. The gate refuses such a picture, not this program.
-for (const line of gateProblems(SRC, { maxBytes: 1048576, maxSide: 1024 })) {
+// Refuse to finish when the picture breaks the gate's limits: print the
+// problems on stderr and exit non-zero, so a bad picture can never pass
+// as a good run. The gate refuses such a picture, not this program.
+const problems = gateProblems(SRC, { maxBytes: 1048576, maxSide: 1024 });
+for (const line of problems) {
   console.error(line);
+}
+if (problems.length > 0) {
+  process.exit(1);
 }
 
 /** One line per gate limit the picture at `file` breaks; none when it is within them. */
